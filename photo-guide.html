@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Photo guide | Cut’n Curl</title>
+  <style>
+    :root{--ink:#111;--muted:#55514d;--line:#d3cec8;--red:#ed1726;--red-text:#b20c19;--paper:#f1f0ed}
+    *{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 "DM Sans",system-ui,sans-serif}
+    .wrap{width:min(1180px,calc(100% - 40px));margin:auto;padding:48px 0 80px}
+    h1{font:800 clamp(34px,5vw,56px)/1.05 "Manrope",system-ui,sans-serif;letter-spacing:-2px;margin:0 0 14px}
+    h2{font:800 clamp(24px,3vw,32px)/1.15 "Manrope",system-ui,sans-serif;letter-spacing:-1px;margin:56px 0 8px}
+    .lead{max-width:720px;color:var(--muted);font-size:18px;margin:0 0 22px}
+    a{color:var(--red-text)}
+    .tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:30px 0 0;padding:0;list-style:none}
+    .tips li{background:#fff;border:1px solid var(--line);padding:18px 20px;font-size:15px} .tips strong{display:block;margin-bottom:4px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+    .card{background:#fff;border:1px solid var(--line);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;filter:saturate(.8)}
+    .body{padding:18px 20px 22px} .body h3{margin:0 0 4px;font:800 19px/1.25 "Manrope",system-ui,sans-serif}
+    .body p{margin:8px 0 0;font-size:15px;color:var(--muted)} .file{font:700 14px ui-monospace,Menlo,monospace;color:var(--red-text)!important;margin-top:2px!important}
+    .where{font-size:14px!important;color:var(--ink)!important}
+    .note{margin-top:40px;padding:20px 24px;background:#111;color:#f7f5f2;font-size:16px} .note a{color:#ff5662}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <p><a href="index.html">← Back to the website</a></p>
+    <h1>Photo guide</h1>
+    <p class="lead">There are 24 photo spots on the site. Take the photos below, save each one using the file name shown, and put it in the <strong>images</strong> folder. The website swaps it in automatically.</p>
+    <ul class="tips">
+      <li><strong>File name and type</strong>Save as .jpg using the exact name shown, e.g. <code>salon-front.jpg</code>.</li>
+      <li><strong>Shape</strong>Shoot landscape (phone sideways) with the subject near the centre. The site crops photos in different shapes.</li>
+      <li><strong>Light</strong>Use daylight or switch every salon light on. Wipe the lens, keep the phone steady, and tidy the scene first.</li>
+      <li><strong>Size</strong>1600 to 2400 pixels wide is plenty. Compress each file to under 500 KB (squoosh.app is free).</li>
+      <li><strong>People</strong>Always ask customers and staff for permission before photographing them or posting their photo.</li>
+      <li><strong>Check your work</strong>Open any page with <code>?photo-labels</code> on the end of its address to see which photo sits where. Red is stock, green is yours.</li>
+    </ul>
+    <section><h2>Start here: the 8 photos that matter most</h2><p class="lead">These appear on the homepage and the top of most pages. If you only have time for a few, shoot these.</p>
+    <div class="grid">
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=520&q=80" alt="Example of the kind of photo for Main hero photo" loading="lazy">
+        <div class="body">
+          <h3>Main hero photo</h3>
+          <p class="file">images/hero-main.jpg</p>
+          <p>Your best “this is us” shot: a stylist working on a client, shot from the side with the salon behind. Bright, uncluttered.</p>
+          <p class="where"><strong>Appears on:</strong> Home</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?auto=format&fit=crop&w=520&q=80" alt="Example of the kind of photo for Salon front / entrance" loading="lazy">
+        <div class="body">
+          <h3>Salon front / entrance</h3>
+          <p class="file">images/salon-front.jpg</p>
+          <p>The outside of the salon with the sign visible, shot straight on in daylight. Helps visitors recognise the place.</p>
+          <p class="where"><strong>Appears on:</strong> About, Contact, Gallery</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?auto=format&fit=crop&w=520&q=80" alt="Example of the kind of photo for Salon interior (wide)" loading="lazy">
+        <div class="body">
+          <h3>Salon interior (wide)</h3>
+          <p class="file">images/salon-interior.jpg</p>
+          <p>A wide shot from the doorway or a corner showing chairs, mirrors and the whole room. Switch on all lights.</p>
+          <p class="where"><strong>Appears on:</strong> Home, About, Gallery</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=520&q=80" alt="Example of the kind of photo for Styling stations" loading="lazy">
+        <div class="body">
+          <h3>Styling stations</h3>
+          <p class="file">images/styling-stations.jpg</p>
+          <p>Close view of two or three chairs and mirrors, tidy and well lit. No customers needed.</p>
+          <p class="where"><strong>Appears on:</strong> Home, About, Gallery, Services</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=520&q=80" alt="Example of the kind of photo for Men’s haircut" loading="lazy">
+        <div class="body">
+          <h3>Men’s haircut</h3>
+          <p class="file">images/men-haircut.jpg</p>
+          <p>A men’s haircut or fade in progress, ideally the stylist’s hands and clippers or scissors in focus. Ask the customer’s permission.</p>
+          <p class="where"><strong>Appears on:</strong> Home, Gallery, Services</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=520&q=80" alt="Example of the kind of photo for Ladies’ hair styling" loading="lazy">
+        <div class="body">
+          <h3>Ladies’ hair styling</h3>
+          <p class="file">images/ladies-hair-styling.jpg</p>
+          <p>Blow-dry, ironing or tongs in progress on a client. Shoot from the side so you see hair movement.</p>
+          <p class="where"><strong>Appears on:</strong> Home, Gallery, Services</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=520&q=80" alt="Example of the kind of photo for Facial in progress" loading="lazy">
+        <div class="body">
+          <h3>Facial in progress</h3>
+          <p class="file">images/facial.jpg</p>
+          <p>A client having a facial, face mask or face massage, shot softly from the side. Ask permission first.</p>
+          <p class="where"><strong>Appears on:</strong> Home, Gallery, Services</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=520&q=80" alt="Example of the kind of photo for Manicure" loading="lazy">
+        <div class="body">
+          <h3>Manicure</h3>
+          <p class="file">images/manicure.jpg</p>
+          <p>Hands during a manicure, or freshly painted nails resting on a clean towel.</p>
+          <p class="where"><strong>Appears on:</strong> Home, Gallery, Services</p>
+        </div>
+      </article>
+    </div></section>
+    <section><h2>Next: 12 more to make every section feel real</h2><p class="lead">These fill the menus, gallery, About and team sections.</p>
+    <div class="grid">
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=520&q=80" alt="Example of the kind of photo for Beard trim / shave" loading="lazy">
+        <div class="body">
+          <h3>Beard trim / shave</h3>
+          <p class="file">images/beard-trim.jpg</p>
+          <p>A beard trim or shave in progress, close-up on the razor or trimmer and the beard line.</p>
+          <p class="where"><strong>Appears on:</strong> Home, Gallery, Services</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=520&q=80" alt="Example of the kind of photo for Hair colour / highlights" loading="lazy">
+        <div class="body">
+          <h3>Hair colour / highlights</h3>
+          <p class="file">images/hair-colour.jpg</p>
+          <p>Colour being applied, foils for highlights, or a finished colour or balayage result.</p>
+          <p class="where"><strong>Appears on:</strong> Home, Gallery, Services</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=520&q=80" alt="Example of the kind of photo for Hair spa / treatment" loading="lazy">
+        <div class="body">
+          <h3>Hair spa / treatment</h3>
+          <p class="file">images/hair-treatment.jpg</p>
+          <p>Hair spa, oil massage or treatment in progress, or the products on the trolley.</p>
+          <p class="where"><strong>Appears on:</strong> Services</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=520&q=80" alt="Example of the kind of photo for Pedicure / foot care" loading="lazy">
+        <div class="body">
+          <h3>Pedicure / foot care</h3>
+          <p class="file">images/pedicure.jpg</p>
+          <p>A pedicure in progress or a neat foot-spa setup. Feet only, no faces needed.</p>
+          <p class="where"><strong>Appears on:</strong> Gallery, Services</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=520&q=80" alt="Example of the kind of photo for Nail art / extensions" loading="lazy">
+        <div class="body">
+          <h3>Nail art / extensions</h3>
+          <p class="file">images/nail-art.jpg</p>
+          <p>A finished nail-art or extensions set, close-up, on a plain background.</p>
+          <p class="where"><strong>Appears on:</strong> Home, Gallery</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=520&q=80" alt="Example of the kind of photo for Reception / welcome desk" loading="lazy">
+        <div class="body">
+          <h3>Reception / welcome desk</h3>
+          <p class="file">images/reception.jpg</p>
+          <p>The reception or waiting area. Tidy the desk first and keep it simple.</p>
+          <p class="where"><strong>Appears on:</strong> About, Contact, Gallery</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=520&q=80" alt="Example of the kind of photo for Team photo" loading="lazy">
+        <div class="body">
+          <h3>Team photo</h3>
+          <p class="file">images/team.jpg</p>
+          <p>The whole team together in the salon, smiling, standing in front of the chairs. Get everyone’s permission.</p>
+          <p class="where"><strong>Appears on:</strong> About, Gallery</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=520&q=80" alt="Example of the kind of photo for Stylist at work" loading="lazy">
+        <div class="body">
+          <h3>Stylist at work</h3>
+          <p class="file">images/stylist-at-work.jpg</p>
+          <p>A close, natural shot of a stylist concentrating on a cut or style. Hands and tools in focus.</p>
+          <p class="where"><strong>Appears on:</strong> Home, About, Gallery</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=520&q=80" alt="Example of the kind of photo for Barber at work (team)" loading="lazy">
+        <div class="body">
+          <h3>Barber at work (team)</h3>
+          <p class="file">images/team-barber.jpg</p>
+          <p>A barber at work, shot from the side or slightly behind: clippers, razor or scissors in focus. Ask permission.</p>
+          <p class="where"><strong>Appears on:</strong> About</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=520&q=80" alt="Example of the kind of photo for Hair stylist at work (team)" loading="lazy">
+        <div class="body">
+          <h3>Hair stylist at work (team)</h3>
+          <p class="file">images/team-stylist.jpg</p>
+          <p>A hair stylist styling or colouring, hands and tools in focus. Ask permission.</p>
+          <p class="where"><strong>Appears on:</strong> About</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=520&q=80" alt="Example of the kind of photo for Skin and beauty specialist (team)" loading="lazy">
+        <div class="body">
+          <h3>Skin and beauty specialist (team)</h3>
+          <p class="file">images/team-skin.jpg</p>
+          <p>A skin or beauty team member giving a facial or threading, shot softly. Ask permission.</p>
+          <p class="where"><strong>Appears on:</strong> About</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=520&q=80" alt="Example of the kind of photo for Nail technician (team)" loading="lazy">
+        <div class="body">
+          <h3>Nail technician (team)</h3>
+          <p class="file">images/team-nails.jpg</p>
+          <p>A nail technician doing a manicure or nail art, close on the hands. Ask permission.</p>
+          <p class="where"><strong>Appears on:</strong> About</p>
+        </div>
+      </article>
+    </div></section>
+    <section><h2>Finishing touches: 4 optional photos</h2><p class="lead">Nice to have. The site looks fine with stock photos in these spots until you add them.</p>
+    <div class="grid">
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=520&q=80" alt="Example of the kind of photo for Skin care close-up" loading="lazy">
+        <div class="body">
+          <h3>Skin care close-up</h3>
+          <p class="file">images/skin-closeup.jpg</p>
+          <p>Close-up of skin care: a facial mask, cleansing, or products used for facials.</p>
+          <p class="where"><strong>Appears on:</strong> Home, Gallery, Services</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=520&q=80" alt="Example of the kind of photo for Tools flat-lay" loading="lazy">
+        <div class="body">
+          <h3>Tools flat-lay</h3>
+          <p class="file">images/tools-closeup.jpg</p>
+          <p>Scissors, combs, clippers and brushes laid out neatly on a clean surface, shot from above.</p>
+          <p class="where"><strong>Appears on:</strong> Gallery, Services</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=520&q=80" alt="Example of the kind of photo for Products / shelf" loading="lazy">
+        <div class="body">
+          <h3>Products / shelf</h3>
+          <p class="file">images/products-shelf.jpg</p>
+          <p>The products you use or sell, on a shelf or table. Only include products you can confirm you stock.</p>
+          <p class="where"><strong>Appears on:</strong> Home, Gallery, Services</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=520&q=80" alt="Example of the kind of photo for Finished look" loading="lazy">
+        <div class="body">
+          <h3>Finished look</h3>
+          <p class="file">images/happy-client.jpg</p>
+          <p>A happy client after their service, looking in the mirror or smiling. Get written or verbal permission.</p>
+          <p class="where"><strong>Appears on:</strong> Gallery</p>
+        </div>
+      </article>
+    </div></section>
+    <p class="note">Until a photo is added, the site shows a placeholder stock photo in its place. The “photos are illustrative” notes hide themselves once every photo on that page is yours.</p>
+  </div>
+</body>
+</html>
