@@ -198,3 +198,108 @@
 .team-role{margin:0!important;font-size:var(--fs-sm)!important;font-weight:800;color:var(--red-text)!important}
 .chip-list{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:2px 0 4px;padding:0}
 .chip-list li{padding:4px 11px;border:1px solid #cfc9c2;border-radius:999px;font-size:var(--fs-xs);font-weight:700;color:var(--muted-dark)}
+
+
+/* =========================================================
+   Inner-page refinement — v8
+   Less dead space, more consistent cards and navigation.
+   ========================================================= */
+:root{
+  --section-space:clamp(58px,6.4vw,88px);
+  --heading-gap:clamp(24px,3vw,38px);
+  --red:#c51f2b;
+  --red-text:#a71925;
+}
+.page-hero{padding:48px 0 64px}
+.page-hero h1{letter-spacing:-1.8px}
+.page-hero .hero-visual{height:clamp(280px,32vw,410px)}
+.crumbs{margin-bottom:18px}
+.section-pad{padding:var(--section-space) 0}
+.finder{padding:58px 0 0}
+.finder-top{margin-bottom:30px;gap:34px}
+.search-row input,.search-row button{min-height:50px}
+.interest-grid{gap:13px;padding-bottom:58px}
+.interest-card{border-radius:4px;overflow:hidden}
+.interest-card>img{height:164px}
+.interest-body{padding:19px 20px 22px;gap:11px}
+.interest-body h3{font-size:19px}
+.service-tabs{top:74px}
+.service-tabs-inner{gap:clamp(16px,2.6vw,30px)}
+.service-tabs a{padding:12px 2px 10px}
+.price-section{padding:58px 0}
+.price-head{margin-bottom:22px;gap:32px}
+.price-head .lede{font-size:16px;line-height:1.6}
+.jump-row{gap:8px;margin-bottom:22px}
+.jump-row a{padding:7px 11px;font-size:12px}
+.price-grid{gap:13px}
+.price-card{padding:22px 23px 10px;border-radius:4px}
+.price-card h3{font-size:19px;margin-bottom:12px}
+.price-list>div{padding:10px 0;gap:14px}
+.price-list dt{font-size:14px}
+.price-list dd{font-size:14px}
+.notes-grid{gap:13px;margin-top:26px}
+.note-card{padding:22px;border-radius:4px}
+.note-card h3{font-size:16px}
+.method-grid{gap:13px}
+.method-card{padding:23px;border-radius:4px;gap:10px}
+.method-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:#f5e6e6;font-size:21px}
+.contact-grid{gap:42px}
+.form-card{padding:clamp(22px,3vw,32px);box-shadow:0 14px 42px #0003}
+.map-frame{height:390px}
+.wall{grid-auto-rows:220px;gap:10px}
+.filter-bar{gap:8px}
+.filter-btn{min-height:40px;padding:8px 15px}
+.value-card{min-height:0}
+@media(max-width:850px){
+ .page-hero{padding:38px 0 50px}
+ .page-hero .hero-visual{height:clamp(240px,55vw,360px)}
+ .service-tabs{top:70px}
+ .finder{padding-top:48px}
+ .interest-grid{padding-bottom:48px}
+ .price-section{padding:48px 0}
+ .price-head{display:block}
+ .price-head .lede{margin-top:12px}
+ .notes-grid,.method-grid{grid-template-columns:1fr 1fr}
+ .map-frame{height:320px}
+}
+@media(max-width:600px){
+ :root{--section-space:52px;--heading-gap:22px}
+ .page-hero{padding:30px 0 42px}
+ .page-hero h1{font-size:clamp(34px,9vw,44px)}
+ .finder{padding-top:42px}
+ .finder-top{margin-bottom:22px}
+ .search-row{gap:7px}
+ .search-row button{padding:0 13px}
+ .interest-grid{grid-template-columns:1fr;gap:11px}
+ .interest-card{display:grid;grid-template-columns:104px 1fr;min-height:130px}
+ .interest-card>img{height:100%;min-height:130px}
+ .interest-body{padding:14px;gap:7px}
+ .interest-body h3{font-size:17px}
+ .interest-body>p{font-size:13px}
+ .service-tabs-inner{width:calc(100% - 24px)}
+ .service-tabs a{font-size:12px}
+ .price-section{padding:42px 0}
+ .price-card{padding:19px 16px 8px}
+ .price-list>div{gap:10px}
+ .price-list dt,.price-list dd{font-size:13px}
+ .jump-row{gap:6px}
+ .jump-row a{font-size:11px;padding:7px 9px}
+ .notes-grid,.method-grid{grid-template-columns:1fr}
+ .method-card{padding:20px}
+ .wall{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:155px;gap:8px}
+ .wall-wide{grid-column:span 2}
+ .wall-tall{grid-row:span 2}
+ .map-frame{height:280px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
+
+/* Restrained icon language: useful signposts, not decoration everywhere. */
+.proof-item{align-items:center}
+.proof-icon{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.22);border-radius:50%;font-size:16px!important;color:#ff6973}
+.hero-category-card .category-content{display:flex;flex-direction:column;align-items:flex-start}
+.hero-category-card .category-content:before{content:"";display:block;width:27px;height:2px;background:var(--red);margin-bottom:9px}
+.value-card>span{width:34px;height:34px;display:grid;place-items:center;margin-bottom:18px;border:1px solid rgba(197,31,43,.35);border-radius:50%;font-size:12px}
+.method-icon{box-shadow:inset 0 0 0 1px rgba(167,25,37,.1)}

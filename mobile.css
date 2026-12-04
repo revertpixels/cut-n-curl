@@ -1,0 +1,328 @@
+/* Cut’n Curl — mobile-first corrective layer (v9)
+   Loaded after style.css and pages.css on every public page.
+   Targets real small-phone widths, touch controls, sticky UI, and inner-page grids. */
+
+/* Global safety: prevent content from creating accidental horizontal scrolling. */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: 76px;
+}
+body { min-width: 0; }
+img, svg, video, iframe { max-width: 100%; }
+button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+.content-wrap, .page-hero-inner, .hero-inner, .hero-category-wrap,
+.proof-inner, .service-tabs-inner, .footer-main, .footer-bottom,
+.finder-top, .contact-grid, .split, .price-grid, .interest-grid,
+.notes-grid, .method-grid, .team-grid, .wall { min-width: 0; }
+.price-list dt, .price-card h3, .method-card, .team-body,
+.footer-main > *, .hero-copy, .page-hero-inner > * { min-width: 0; }
+
+/* Medium screens: keep tablet layouts intentional instead of squeezing columns. */
+@media (max-width: 900px) {
+  .site-header { height: 70px; min-height: 70px; padding-inline: max(18px, env(safe-area-inset-left)); }
+  .primary-nav { top: 70px; }
+  .page-hero-inner { gap: 30px; }
+  .page-hero .hero-visual { width: 100%; }
+  .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .method-grid, .notes-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 700px) {
+  .hero-inner { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .hero-visual { justify-self: stretch; width: calc(100% - 12px); max-width: none; }
+  .hero-copy { max-width: 620px; }
+  .section-heading { display: block; }
+  .section-intro { margin-top: 14px; }
+  .welcome-grid, .product-feature-grid, .experience-grid,
+  .reputation-inner, .faq-grid, .visit-grid { grid-template-columns: minmax(0, 1fr); }
+  .footer-main { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Phones. 44px is the minimum practical touch target for primary controls. */
+@media (max-width: 600px) {
+  :root {
+    --gutter: 18px;
+    --section-space: 52px;
+    --heading-gap: 22px;
+  }
+
+  html { scroll-padding-top: 72px; }
+  body { font-size: 15px; line-height: 1.6; }
+  .content-wrap { width: calc(100% - 2 * var(--gutter)); }
+
+  /* Header and collapsed mobile navigation */
+  .site-header {
+    height: 68px;
+    min-height: 68px;
+    padding-inline: var(--gutter);
+    gap: 10px;
+  }
+  .brand { gap: 8px; min-width: 0; }
+  .brand-symbol { font-size: 29px; }
+  .brand-name strong { font-size: 17px; letter-spacing: -.6px; }
+  .brand-name small { font-size: 9px; letter-spacing: 1.7px; }
+  .menu-toggle {
+    display: flex;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    padding: 9px;
+    border-radius: 4px;
+  }
+  .menu-toggle span { width: 22px; }
+  .header-book { display: none; }
+  .primary-nav {
+    top: 68px;
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-height: 0;
+    padding-inline: var(--gutter);
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  .primary-nav.open {
+    max-height: min(72svh, 520px);
+    padding-top: 8px;
+    padding-bottom: max(14px, env(safe-area-inset-bottom));
+  }
+  .primary-nav .nav-link {
+    min-height: 46px;
+    display: flex;
+    align-items: center;
+    padding: 11px 0;
+    font-size: 15px;
+  }
+  .nav-actions {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    padding: 12px 0 2px;
+  }
+  .nav-actions a, .nav-actions button {
+    min-width: 0;
+    min-height: 44px;
+    padding: 7px 4px;
+    gap: 4px;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+  .nav-actions a span, .nav-actions button span { font-size: 13px; }
+
+  /* Homepage hero: one clear column, compact photo, comfortable CTAs. */
+  .hero { min-height: 0; padding: 28px var(--gutter) 0; }
+  .hero-inner { display: grid; grid-template-columns: minmax(0, 1fr); padding: 12px 0 26px; gap: 20px; }
+  .hero h1 {
+    max-width: 12ch;
+    font-size: clamp(38px, 10.5vw, 54px);
+    line-height: 1.02;
+    letter-spacing: -1.9px;
+    margin: 16px 0 15px;
+    overflow-wrap: normal;
+  }
+  .hero h1 em:after { bottom: -5px; height: 2px; }
+  .hero-description { max-width: 42ch; font-size: 15px; line-height: 1.65; }
+  .hero-actions { display: grid; grid-template-columns: minmax(0, 1fr); gap: 9px; margin: 19px 0 17px; max-width: none; }
+  .hero-actions .button, .button-row .button { width: 100%; min-height: 46px; }
+  .hero-location { gap: 10px; }
+  .hero-visual { height: clamp(205px, 61vw, 280px); width: calc(100% - 10px); margin: 10px 10px 16px 0; }
+  .hero-visual > img { clip-path: none; border-radius: 3px; }
+  .hero-image-frame { inset: 8px -8px -8px 8px; }
+  .hero-side-note { right: -16px; top: 16px; font-size: 9px; letter-spacing: 2px; }
+  .hero-image-caption { left: 14px; bottom: 13px; }
+  .hero-image-caption strong { font-size: 21px; }
+  .hero-image-caption span { left: 130px; font-size: 23px; }
+  .hero-category-grid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .hero-category-card { height: 84px; min-height: 84px; padding-inline: 14px; }
+  .hero-category-card > img { width: 34%; }
+  .hero-category-card .category-content { gap: 3px; }
+  .hero-category-card .category-content:before { width: 20px; margin-bottom: 4px; }
+  .category-content strong { font-size: 15px; }
+  .category-content small { font-size: 11px; line-height: 1.35; }
+  .category-arrow { right: 9px; width: 26px; height: 26px; }
+  .hero-bottom-line { padding: 18px 0 14px; gap: 10px; }
+
+  /* Homepage sections, cards, and image grids */
+  .proof-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px 8px; padding: 14px 0; }
+  .proof-item { min-width: 0; padding: 0 4px; gap: 8px; border-right: 0; justify-content: flex-start; }
+  .proof-icon { width: 30px; height: 30px; flex-basis: 30px; font-size: 14px !important; }
+  .proof-item strong { font-size: 12px; }
+  .proof-item small { font-size: 10px; line-height: 1.3; }
+  .welcome, .signature, .menu-preview, .product-feature, .experience,
+  .care-values, .gallery-preview, .reputation, .faq, .visit { padding-block: var(--section-space); }
+  .welcome-grid, .product-feature-grid, .experience-grid { grid-template-columns: minmax(0, 1fr); gap: 25px; }
+  .welcome-image, .product-feature-visual, .experience-image { width: calc(100% - 8px); height: clamp(220px, 72vw, 310px); }
+  .welcome-stamp { right: -8px; }
+  .welcome-copy, .product-feature-copy, .experience-copy { padding: 0; }
+  .welcome h2, .product-feature h2, .section-heading h2, .menu-preview h2,
+  .experience h2, .faq h2, .reputation h2, .visit h2 {
+    font-size: clamp(30px, 8vw, 39px);
+    line-height: 1.1;
+    letter-spacing: -1.25px;
+  }
+  .welcome-copy > p:not(.eyebrow), .product-feature-copy > p:not(.eyebrow),
+  .experience-copy > p:not(.eyebrow), .reputation-copy > p:not(.eyebrow),
+  .visit-copy > p:not(.eyebrow) { font-size: 15px; line-height: 1.7; }
+  .signature-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: repeat(3, minmax(190px, 58vw)); gap: 9px; }
+  .signature-hair { grid-row: auto; }
+  .signature-content { left: 16px; bottom: 16px; }
+  .signature-content strong { font-size: 23px; }
+  .price-sample-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .price-sample { min-width: 0; min-height: 164px; padding: 15px 12px; }
+  .price-sample h3 { font-size: 15px; }
+  .price-sample > strong { font-size: 24px; }
+  .value-grid { grid-template-columns: minmax(0, 1fr); }
+  .value-card { min-height: 0; padding: 18px 0; margin: 0; border-right: 0; }
+  .value-card > span { margin-bottom: 10px; }
+  .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 155px 130px; grid-auto-rows: 130px; gap: 8px; }
+  .gallery-tile-large, .gallery-tile:last-child { grid-column: span 2; }
+  .gallery-tile-tall { grid-row: auto; }
+  .gallery-tile > span { left: 9px; right: 9px; bottom: 9px; font-size: 10px; }
+  .reputation-inner, .faq-grid, .visit-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .reputation-rating { border-right: 0; border-bottom: 1px solid #ffffff2b; padding: 0 0 20px; }
+  .faq-item { padding: 14px 16px; }
+  .faq-item summary { padding: 14px 34px 14px 0; font-size: 14px; }
+  .faq-item p { margin: 0 0 16px; font-size: 14px; }
+  .visit-card { padding: 20px 17px; }
+  .hours-row { align-items: flex-start; gap: 8px; }
+  .hours-row span { white-space: normal; }
+
+  /* Inner pages: short page hero, predictable one-column flow. */
+  .page-hero { padding: 25px 0 34px; }
+  .page-hero-inner { width: calc(100% - 2 * var(--gutter)); grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .crumbs { gap: 7px; margin-bottom: 14px; font-size: 12px; }
+  .crumbs li+li:before { margin-right: 7px; }
+  .page-hero h1 { font-size: clamp(32px, 9vw, 43px); line-height: 1.08; letter-spacing: -1.45px; margin: 14px 0 13px; }
+  .page-hero .hero-description { font-size: 15px; line-height: 1.65; }
+  .page-hero .hero-actions { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .page-hero .hero-visual { width: calc(100% - 8px); height: clamp(200px, 58vw, 270px); margin: 5px 8px 10px 0; }
+  .section-pad { padding-block: var(--section-space); }
+  .split { grid-template-columns: minmax(0, 1fr); gap: 27px; }
+  .split-media { height: clamp(210px, 65vw, 290px); }
+  .split-media:after { inset: 8px -8px -8px 8px; }
+  .split-copy > p:not(.eyebrow) { font-size: 15px; line-height: 1.7; }
+  .tip-list { gap: 10px; }
+  .button-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .button-row .button { justify-content: center; }
+
+  /* Services: make category tabs horizontally scrollable; never shrink labels. */
+  .finder { padding-top: 34px; }
+  .finder-top { grid-template-columns: minmax(0, 1fr); gap: 14px; margin-bottom: 18px; }
+  .search-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 7px; }
+  .search-row input { min-width: 0; min-height: 48px; padding: 11px 12px; font-size: 16px; }
+  .search-row button { min-height: 48px; padding-inline: 12px; }
+  .interest-grid { grid-template-columns: minmax(0, 1fr); gap: 9px; padding-bottom: 36px; }
+  .interest-card { display: grid; grid-template-columns: 96px minmax(0, 1fr); min-height: 118px; }
+  .interest-card > img { width: 100%; height: 100%; min-height: 118px; }
+  .interest-body { min-width: 0; padding: 12px; gap: 6px; }
+  .interest-body h3 { font-size: 15px; overflow-wrap: anywhere; }
+  .interest-body > p { font-size: 12px; line-height: 1.45; }
+  .link-list { gap: 5px; }
+  .link-list a { padding: 5px 9px; font-size: 11px; }
+  .service-tabs { top: 68px; }
+  .service-tabs-inner { width: calc(100% - 24px); gap: 18px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: none; }
+  .service-tabs-inner::-webkit-scrollbar { display: none; }
+  .service-tabs a { min-height: 44px; display: inline-flex; align-items: center; padding: 10px 2px 8px; font-size: 12px; scroll-snap-align: start; }
+  .price-section { padding: 38px 0; scroll-margin-top: 116px; }
+  .price-section > .content-wrap, .price-card { scroll-margin-top: 116px; }
+  .price-head { display: block; gap: 10px; margin-bottom: 18px; }
+  .price-head .lede { margin-top: 10px; font-size: 14px; line-height: 1.6; }
+  .jump-row { gap: 6px; margin-bottom: 18px; }
+  .jump-row > span { width: 100%; }
+  .jump-row a { padding: 7px 9px; font-size: 11px; }
+  .price-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .price-card { padding: 17px 14px 8px; }
+  .price-card h3 { flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-size: 17px; }
+  .price-card h3 small { font-size: 10px; }
+  .price-list > div { align-items: flex-start; gap: 10px; padding: 10px 0; }
+  .price-list dt { min-width: 0; font-size: 13px; line-height: 1.4; overflow-wrap: anywhere; }
+  .price-list dd { flex: 0 0 auto; font-size: 13px; white-space: nowrap; }
+  .notes-grid, .method-grid { grid-template-columns: minmax(0, 1fr); gap: 9px; margin-top: 22px; }
+  .note-card, .method-card { padding: 18px; }
+  .table-wrap { max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; }
+  .flag-table { min-width: 520px; }
+
+  /* Gallery: retain a two-column wall on phones, including after filtering. */
+  .filter-bar { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 7px; padding: 2px 1px 7px; margin-inline: -1px; scrollbar-width: none; }
+  .filter-bar::-webkit-scrollbar { display: none; }
+  .filter-btn { flex: 0 0 auto; min-height: 42px; padding: 8px 13px; font-size: 12px; }
+  .wall, .wall.is-filtered { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: auto; gap: 8px; }
+  .wall .gallery-tile, .wall.is-filtered .gallery-tile { width: auto; min-width: 0; min-height: 0; height: auto; flex: initial; aspect-ratio: 1 / 1; grid-column: auto; grid-row: auto; }
+  .wall .gallery-tile.wall-wide, .wall.is-filtered .gallery-tile.wall-wide { grid-column: span 2; aspect-ratio: 2 / 1; }
+  .wall .gallery-tile.wall-tall, .wall.is-filtered .gallery-tile.wall-tall { grid-row: span 2; aspect-ratio: auto; min-height: 0; }
+  .wall .gallery-tile[hidden] { display: none !important; }
+  .wall-note { font-size: 12px; }
+
+  /* Contact, map, form and team cards. */
+  .contact-grid { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .method-card .button { align-self: stretch; width: 100%; }
+  .method-card .big-link { font-size: 18px; }
+  .form-card { padding: 19px 16px; }
+  .enquiry-form { gap: 12px; }
+  .enquiry-form input, .enquiry-form select, .enquiry-form textarea,
+  #bookingForm input, #bookingForm select, #bookingForm textarea { min-height: 46px; font-size: 16px; }
+  .enquiry-form textarea, #bookingForm textarea { min-height: 105px; }
+  .map-frame { height: clamp(230px, 68vw, 300px); }
+  .map-actions { align-items: stretch; gap: 12px; }
+  .map-actions .button { width: 100%; }
+  .photo-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .photo-strip figure { height: clamp(88px, 27vw, 120px); }
+  .photo-strip figcaption { padding: 18px 6px 6px; font-size: 9px; }
+  .team-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .team-card > img { height: 205px; }
+  .team-body { padding: 17px; }
+  .chip-list { gap: 5px; }
+  .chip-list li { padding: 4px 8px; font-size: 10px; }
+
+  /* Footer, modal and lightbox must respect phone safe areas. */
+  .footer-main, .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px; }
+  .footer-brand-block { grid-column: 1 / -1; }
+  .footer-contact { grid-column: 1 / -1; }
+  .footer-bottom { flex-wrap: wrap; gap: 8px 12px; }
+  .footer-bottom span:last-child { width: 100%; }
+  .booking-modal { padding: 0; align-items: end; }
+  .modal-panel { width: 100%; max-width: none; max-height: min(92dvh, 760px); overflow-y: auto; overscroll-behavior: contain; padding: 22px 17px calc(20px + env(safe-area-inset-bottom)); border-radius: 15px 15px 0 0; }
+  .modal-close { width: 44px; height: 44px; top: 7px; right: 8px; }
+  .form-two { grid-template-columns: minmax(0, 1fr); gap: 11px; }
+  #bookingForm { gap: 11px; }
+  .lightbox { padding: 14px; }
+  .lightbox img { max-width: 100%; max-height: 82dvh; }
+  .lightbox-close { top: max(6px, env(safe-area-inset-top)); right: 8px; min-width: 44px; min-height: 44px; }
+}
+
+/* Compact phones: protect the header, price rows and two-column sample cards. */
+@media (max-width: 360px) {
+  :root { --gutter: 15px; }
+  .site-header { gap: 7px; }
+  .brand-name strong { font-size: 16px; }
+  .brand-name small { letter-spacing: 1.35px; }
+  .menu-toggle { flex-basis: 42px; width: 42px; min-width: 42px; }
+  .hero h1 { font-size: 38px; letter-spacing: -1.8px; }
+  .proof-item { gap: 6px; }
+  .proof-icon { width: 27px; height: 27px; flex-basis: 27px; }
+  .proof-item strong { font-size: 11px; }
+  .price-sample-grid { grid-template-columns: minmax(0, 1fr); }
+  .price-sample { min-height: 0; }
+  .price-list > div { gap: 7px; }
+  .price-list dt, .price-list dd { font-size: 12px; }
+  .nav-actions a, .nav-actions button { font-size: 10px; }
+  .interest-card { grid-template-columns: 84px minmax(0, 1fr); }
+  .interest-body { padding: 10px; }
+  .filter-btn { padding-inline: 11px; }
+}
+
+/* Reduced motion and hover fallbacks for touch devices. */
+@media (hover: none) {
+  .button:hover { transform: none; }
+  .text-link:hover { gap: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .reveal { opacity: 1; transform: none; }
+}

@@ -555,3 +555,82 @@ h1,h2,h3,p{margin-top:0}
   *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .reveal{opacity:1;transform:none}
 }
+
+
+/* =========================================================
+   Cut’n Curl visual refinement — v8
+   Tighter rhythm, clearer hierarchy, calmer surfaces.
+   ========================================================= */
+:root{
+  --section-space:clamp(58px,6.4vw,88px);
+  --heading-gap:clamp(24px,3vw,38px);
+  --gutter:clamp(18px,4.2vw,64px);
+  --red:#c51f2b;
+  --red-bright:#df303c;
+  --red-text:#a71925;
+  --paper:#f3f1ed;
+  --paper-bright:#fffdfa;
+  --line-dark:rgba(15,15,15,.12);
+}
+html{scroll-padding-top:82px}
+body{font-size:15px;line-height:1.6}
+.site-header{height:74px}
+.primary-nav{gap:clamp(13px,1.7vw,23px)}
+.nav-link{font-size:13px}
+.button{border-radius:3px;min-height:45px;padding:12px 17px}
+.button:hover{transform:translateY(-2px)}
+.section-heading{gap:32px}
+.section-heading h2,.menu-preview h2,.experience h2,.faq h2,.reputation h2,.visit h2,.welcome h2,.product-feature h2{letter-spacing:-1.8px}
+.hero{min-height:650px;padding-top:36px}
+.hero-inner{gap:clamp(28px,4vw,64px);padding:24px 0 40px}
+.hero h1{letter-spacing:-3.4px}
+.hero-visual{height:420px}
+.hero-category-grid{gap:12px}
+.hero-category-card{height:122px;border-radius:5px}
+.hero-category-card strong{font-size:16px}
+.proof-strip{padding-block:16px}
+.proof-item{gap:8px}
+.proof-item strong{font-size:14px}
+.proof-item small{font-size:11px}
+.welcome,.signature,.menu-preview,.product-feature,.experience,.care-values,.gallery-preview,.reputation,.faq,.visit{padding-block:var(--section-space)}
+.value-grid,.care-grid,.service-preview-grid,.gallery-preview-grid{gap:14px}
+.value-card{min-height:170px;padding:22px}
+.value-card p{font-size:14px;line-height:1.6}
+.faq-list{gap:8px}
+.faq-item{padding:17px 20px}
+.faq-item summary{font-size:15px}
+.visit{padding-block:58px}
+.site-footer{padding-top:48px}
+.footer-grid{gap:28px}
+@media(max-width:850px){
+ .site-header{height:70px}
+ .hero{min-height:0;padding-top:26px}
+ .hero-inner{padding:32px 0 34px;gap:28px}
+ .hero-visual{height:clamp(260px,65vw,420px);margin:0 8px 12px}
+ .hero-category-card{height:108px}
+ .section-heading{display:block}
+ .section-intro{margin-top:14px}
+}
+@media(max-width:600px){
+ :root{--section-space:54px;--heading-gap:23px}
+ .hero h1{font-size:clamp(42px,12vw,58px);letter-spacing:-2.6px}
+ .hero-description{font-size:16px}
+ .hero-actions .button{flex:1 1 100%}
+ .hero-category-grid{grid-template-columns:1fr;gap:9px}
+ .hero-category-card{height:76px;padding-inline:18px}
+ .proof-strip{padding-block:12px}
+ .value-card{min-height:0}
+ .faq-item{padding:15px 16px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
+
+/* Restrained icon language: useful signposts, not decoration everywhere. */
+.proof-item{align-items:center}
+.proof-icon{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.22);border-radius:50%;font-size:16px!important;color:#ff6973}
+.hero-category-card .category-content{display:flex;flex-direction:column;align-items:flex-start}
+.hero-category-card .category-content:before{content:"";display:block;width:27px;height:2px;background:var(--red);margin-bottom:9px}
+.value-card>span{width:34px;height:34px;display:grid;place-items:center;margin-bottom:18px;border:1px solid rgba(197,31,43,.35);border-radius:50%;font-size:12px}
+.method-icon{box-shadow:inset 0 0 0 1px rgba(167,25,37,.1)}

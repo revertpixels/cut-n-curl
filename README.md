@@ -1,75 +1,61 @@
-# Cut’n Curl — Homepage
+# Cut’n Curl — Complete Website Package (Mobile-Responsive Design Refinement v9)
 
-This ZIP contains the **homepage only** for Cut’n Curl. It combines the original black-and-red salon visual direction with a longer editorial homepage, improved readability, responsive layouts and more motion.
+This ZIP contains the complete multi-page static website supplied for the Cut’n Curl demo: homepage, About, Services, Gallery and Contact pages, shared stylesheets and JavaScript.
+
+## What changed in this redesign
+
+- Reduced excessive vertical padding and oversized gaps so visitors reach useful information sooner.
+- Tightened hero heights, card spacing, price-list rows and inner-page section rhythm.
+- Refined typography and heading spacing for a clearer hierarchy.
+- Made the visual language more consistent: restrained red accents, quieter borders, compact icon treatments and less decorative motion.
+- Rebuilt the mobile layout layer in `mobile.css` and corrected mobile grid behaviour for the gallery, service catalogue, inner pages and contact flow.
+- Checked layout widths from 320px phone screens through tablet and desktop sizes; prevented document-level horizontal overflow and kept intentional horizontal scrolling contained to service tabs, gallery filters and the long notes table.
+- Improved touch target sizes, phone navigation, compact forms, modal safe areas and small-screen typography.
+- Removed repeated or low-value sections where the same information was already presented elsewhere:
+  - Homepage: removed the extra service-ritual, product teaser and reputation blocks.
+  - About: removed duplicated service overview / team introductions and the repeated rating block.
+  - Services: retained the full catalogue and essential pricing notes / FAQ, while removing repeated aftercare and advice sections.
+  - Gallery: removed the duplicate six-category explainer (the filters already communicate those categories).
+  - Contact: removed the repeated pre-visit tips block.
+  - Removed the repeated closing CTA strip from all pages; the main contact / visit CTA remains.
+- Added a reduced-motion fallback for visitors who prefer less animation.
+
+## Important content preservation
+
+**The original service catalogue has been preserved exactly.** The 92 service name / price rows in `services.html` were compared before and after the redesign; no service row or listed price was changed.
+
+Only the 92-row service catalogue is intended to be retained as source content. All other business details—including business name presentation, address, phone / WhatsApp numbers, operating hours, team names, experience, ratings, map location, testimonials, social links and imagery—are illustrative demo information and must be replaced or verified before a public launch. Illustrative Unsplash images are still used. The WhatsApp forms are enquiry handoffs only; they do not create confirmed appointments or save bookings to a database.
 
 ## Files
-- `index.html` — homepage structure, SEO metadata, salon information and future-page navigation
-- `style.css` — design system, responsive styling, typography, animation and reduced-motion support
-- `script.js` — mobile navigation, scroll progress, reveal animations, WhatsApp appointment enquiry and gallery lightbox
+
+- `index.html` — homepage
+- `about.html` — salon information and team
+- `services.html` — complete 92-row service catalogue with search and menu navigation
+- `gallery.html` — image gallery and category filters
+- `contact.html` — contact methods, enquiry form and map
+- `style.css` — shared homepage design system and global components
+- `pages.css` — inner-page layouts and components
+- `mobile.css` — final responsive overrides for phones, tablets and compact layouts
+- `script.js` — navigation, scroll progress, booking enquiry modal and gallery lightbox
+- `pages.js` — service search, menu highlighting, gallery filters and contact enquiry form
+- `photos.js` — image handling / fallback behaviour
 
 ## Preview
+
 1. Extract the ZIP.
 2. Open `index.html` in a modern browser.
-3. Internet access is required for Google Fonts and the Unsplash images.
+3. Internet access is required for Google Fonts, Unsplash images and the embedded map.
 
-## This ZIP is the homepage only
-The navigation is already arranged for these separate pages:
-- `about.html`
-- `services.html`
-- `products.html`
-- `gallery.html`
-- `contact.html`
+## Responsive verification
 
-Those pages are intentionally **not included** in this homepage-only package. Their links will work once the corresponding page files are built and placed beside `index.html`.
-
-## Content notes
-- Business address: Sadarghat Rd, Sripally, Barabalidanga, Bardhaman, West Bengal 713103.
-- Phone: +91 79085 18318.
-- Monday–Thursday and Saturday–Sunday hours: 10:30 AM–9:30 PM.
-- Friday hours are shown as “Please call to confirm” because the supplied Friday time was inconsistent.
-- The 5.0/5 rating is presented as an early community rating supplied by the business. No review count or quotations have been invented.
-- The homepage shows only a small number of price examples. The complete 92-entry price catalogue belongs on `services.html` and should retain the confirmation notes from the supplied catalogue.
-- The appointment form opens WhatsApp with the visitor's details. It is an enquiry handoff, not a live booking system or confirmed appointment.
-- The product section is a teaser only. It does not name or promise stock of any particular brand or product because no product inventory was supplied.
+- Rendered the five public pages in Chromium at 320, 360, 375, 390, 414, 430, 600, 700, 768, 850, 1024 and 1280 CSS pixels wide. The document width remained within the viewport at each tested size.
+- Checked the mobile menu open / close and Escape behaviour, booking modal opening, service search, gallery category filter and contact form layout. No JavaScript page errors were observed in those checks.
+- These are automated browser checks, not a claim of physical-device testing on every Android / iPhone model. Recheck on actual devices and current Safari / Chrome before launch.
 
 ## Before launch
-- Replace the text-and-scissors placeholder mark with the official salon logo.
-- Replace illustrative Unsplash images with photographs of the actual salon, services and team, after confirming image rights.
-- Confirm Friday opening hours and unclear catalogue wording with the salon.
-- Build the separate pages listed above before publishing the complete navigation.
-- Test the WhatsApp destination, phone number, map link and all prices on the final hosting domain.
 
-## Usability fixes (v2)
-Applies the 21-issue usability audit: gallery grid gap closed (SKIN tile spans two rows); type scale reduced to 10 tokens (`--fs-*`) and text colours to a small palette; sentence-case hero eyebrow and scroll hint; no text below 12px; more space above the scroll hint; consistent heading gaps; shorter Friday label; larger category-card sub-text; "View Full Service Menu" moved beside the price samples; price baselines aligned; "Visit the Gallery" aligned to the grid edge; directions link restyled to match the dividers; distinct section headings (no repeated "details"); location pin replaces the pulsing dot; tighter hours→phone gap; one "Book an Appointment" label; "Featured" badge on the Nanoplastia card; equal-weight footer links.
-
-Not changed (needs content): the black-and-white "Ladies" card photo (#10) must be replaced with a colour photo of a person — update its `alt` text to match.
-
-## About page (about.html)
-Added `about.html` beside `index.html`. It reuses `style.css` and `script.js` (page-specific styles are in a small `<style>` block in its `<head>`), so the nav, booking modal and footer work the same way. Images are Unsplash placeholders already used elsewhere on the site; replace with real salon photos before launch.
-- Friday hours are shown as "Call to confirm": the supplied record (10:30 AM – 9:30 AM) looks like a typo, so confirm with the owners before publishing.
-- The 5.0/5 rating is described as an early community rating. No review count, quotes, founding date, owner or team details are stated because none were supplied.
-
-## Inner pages (v3)
-New pages: `services.html`, `products.html`, `gallery.html`, `contact.html` (plus `about.html`). They share `pages.css` and `pages.js` (service search, menu tabs, gallery filter, contact form) on top of `style.css` / `script.js`.
-- **Services** reproduces all 92 catalogue prices exactly as supplied. Entries with unclear wording are marked † and listed in a "please confirm" table. Note: in the Unisex menu, Basic Manicure/Pedicure (₹800) cost more than Spa (₹600/₹700) — shown as printed; check with the salon.
-- **Friday hours** are shown as "Call to confirm" everywhere until the owners confirm them.
-- **Products** has no product list or brand claims (none supplied). It offers general care guides and says availability is confirmed by the salon.
-- **Gallery / images** use nine Unsplash placeholders reused from the homepage; the gallery says photos are illustrative. Replace with real salon photos (and remove that note) before launch.
-- **Contact form** opens WhatsApp with the message pre-filled (+91 79085 18318); it is an enquiry, not a booking system. The map is a Google Maps embed with a fallback link.
-- **Fix in this version:** the earlier colour consolidation had turned 13 body-text colours on light backgrounds too pale; corrected (all dark-on-paper text is now at least 5.2:1 contrast).
-
-## v4 — Products merged into Services, photo slots
-- **products.html removed.** Its content now lives on the Services page under "Care at home" (`services.html#care-at-home`). Nav, footer and homepage links were updated.
-- **Photo slots.** Every photo spot is a named slot (`data-photo="slot-name"`). Save your own photo as `images/slot-name.jpg` and `photos.js` swaps it in automatically — no code edits. Open `photo-guide.html` for the full shot list (20 slots, in priority order). Add `?photo-labels` to any page address to see which slot is where (red = stock, green = your photo).
-- **More photos:** photo strips on each services menu, an "Inside the salon" strip and a team section on About, and an 18-photo gallery with a Team filter.
-- The "photos are illustrative" notes hide themselves once every photo on that page is a real one.
-- Homepage "Ladies" card now uses a colour photo instead of the black-and-white one.
-
-## v5
-- **Mobile quick actions moved:** the fixed bottom bar is gone. Call, WhatsApp and Book Now now sit in one row inside the hamburger menu, after Contact (`.nav-actions`, shown at ≤850px only). Tapping Book Now closes the menu and opens the booking form.
-- **About page:** new "The barber’s chair" section (real men’s grooming prices from the catalogue) and a "Who to ask for" team section with four cards (barbers, hair stylists, skin & beauty, nail care). No individual names or bios are included because none were supplied; copy a `team-card` to add people later.
-- **Photo slots:** now 24 (added `team-barber`, `team-stylist`, `team-skin`, `team-nails`). See `photo-guide.html`.
-
-## v6
-- Sample team profiles (4 people) and a barber mention added so no section is empty; all marked `data-sample` and listed in `SAMPLE-CONTENT.md` for replacement.
-- Empty `alt` text on About-page photos filled in.
+- Replace demo business details with verified details.
+- Replace illustrative images with approved photographs of the actual salon and team.
+- Verify service names and prices against the latest printed catalogue before publishing.
+- Confirm operating hours, phone / WhatsApp destinations and map location.
+- Test all pages and interactive elements on current desktop and mobile browsers.
